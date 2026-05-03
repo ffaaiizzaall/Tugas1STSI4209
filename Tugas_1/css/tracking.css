@@ -1,0 +1,88 @@
+    :root {
+            --ut-blue: #2575fc;
+            --ut-purple: #6a11cb;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        body {
+            background: #f4f7f6;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .tracking-header {
+            animation: slideDown 0.8s ease-out forwards;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, var(--ut-purple) 0%, var(--ut-blue) 100%);
+            padding: 60px 0 100px 0; /* Padding bawah lebih besar untuk efek overlap */
+            color: white;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: -60px; /* Menarik konten bawah ke atas */
+            margin-left: -15px;
+            margin-right: -15px;
+        }
+
+        .search-box {
+            animation: slideDown 0.8s ease-out forwards;
+            transition: all 0.3s ease;
+            background: white;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            border: 1px solid white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s forwards;
+        }
+
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+        .timeline-item::before {
+            content: ""; position: absolute; left: 15px; top: 5px;
+            width: 2px; height: 100%; background: #dee2e6;
+        }
+        .timeline-item:last-child::before { display: none; }
+
+        .timeline-icon {
+            position: absolute; left: 0; width: 32px; height: 32px;
+            background: white; border: 3px solid var(--ut-blue);
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; z-index: 1;
+        }
+
+        .active-step .timeline-icon {
+            background: var(--ut-blue); color: white;
+            box-shadow: 0 0 15px rgba(37, 117, 252, 0.5);
+        }
+
+        .status-badge {
+            padding: 8px 20px; border-radius: 30px;
+            font-weight: 600; font-size: 0.8rem;
+        }

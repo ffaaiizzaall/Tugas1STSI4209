@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stok Bahan Ajar - UT System</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body { background: #f4f7f6; font-family: 'Inter', sans-serif; }
+        .main-container { padding: 40px 20px; max-width: 1200px; margin: 0 auto; }
+        .card-stok { border: none; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); background: white; }
+        .img-cover { width: 45px; height: 60px; object-fit: cover; border-radius: 6px; box-shadow: 0 3px 6px rgba(0,0,0,0.1); }
+        .btn-back { color: #6c757d; text-decoration: none; font-weight: 500; transition: 0.3s; }
+        .btn-back:hover { color: #0d6efd; }
+        .table thead th { border-top: none; background: #f8f9fa; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; color: #6c757d; }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+                <nav class="col-md-3 col-lg-2 sidebar shadow">
+            <div class="nav-wrapper">
+                <div class="d-flex align-items-center mb-5 ps-3">
+                    <i class="bi bi-mortarboard-fill text-info h3 m-0 me-2"></i>
+                    <h4 class="m-0 fw-bold">UT-SYSTEM</h4>
+                </div>
+                
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="bi bi-grid-1x2-fill me-3"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="stok.html">
+                            <i class="bi bi-book me-3"></i> Bahan Ajar
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tracking.html">
+                            <i class="bi bi-geo-alt me-3"></i> Tracking
+                        </a>
+                    </li>
+                    
+                    <div class="text-uppercase small fw-bold mt-4 mb-2 ps-3" style="letter-spacing: 1px; color: #e2ebfb;">Laporan</div>
+                    <ul class="submenu">
+                        <li><a class="nav-link" href="#"><i class="bi bi-dot me-1"></i> Monitoring DO</a></li>
+                        <li><a class="nav-link" href="#"><i class="bi bi-dot me-1"></i> Rekap Bahan</a></li>
+                    </ul>
+
+                    <li class="nav-item mt-2">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-clock-history me-3"></i> Histori
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="logout-wrapper">
+                <a href="index.html" class="btn-logout">
+                    <i class="bi bi-box-arrow-left me-2"></i> Logout
+                </a>
+            </div>
+        </nav>
+<div class="main-container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold m-0">Inventaris Bahan Ajar</h2>
+            <p class="text-muted">Data stok buku materi pokok UT Daerah saat ini.</p>
+        </div>
+        <button class="btn btn-primary rounded-pill px-4 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalTambahStok">
+            <i class="bi bi-plus-circle me-2"></i>Tambah Stok Baru
+        </button>
+    </div>
+
+    <div class="card card-stok p-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th class="ps-3">Cover</th>
+                        <th>Kode Barang</th>
+                        <th>Nama Barang</th>
+                        <th>Edisi</th>
+                        <th>Lokasi</th>
+                        <th>Stok</th>
+                        <th class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="bodyStok">
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalTambahStok" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 25px;">
+            <div class="modal-header border-0 pt-4 px-4">
+                <h5 class="fw-bold">Input Stok Manual</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="formStok">
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <label class="form-label small fw-bold">Kode Barang</label>
+                            <input type="text" id="inKode" class="form-control bg-light border-0" placeholder="EKMA4111" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-bold">Kode Lokasi</label>
+                            <input type="text" id="inLokasi" class="form-control bg-light border-0" placeholder="0TMP01">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Nama Barang</label>
+                        <input type="text" id="inNama" class="form-control bg-light border-0" placeholder="Contoh: Pengantar Bisnis" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">URL Cover Buku (Opsional)</label>
+                        <input type="file" id="inCover" class="form-control bg-light border-0" placeholder="https://link-gambar.jpg">
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-4">
+                            <label class="form-label small fw-bold">Edisi</label>
+                            <input type="number" id="inEdisi" class="form-control bg-light border-0" value="1" min="1">
+                        </div>
+                        <div class="col-8">
+                            <label class="form-label small fw-bold">Jumlah Stok</label>
+                            <input type="number" id="inStok" class="form-control bg-light border-0" placeholder="0" min="0">
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-primary w-100 py-3 rounded-3 fw-bold" onclick="tambahStokDOM()">
+                        Simpan ke Tabel
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
